@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond:wght@400;500&family=Libre+Baskerville&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#efeae2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+font-family:'Cormorant Garamond', serif;
+}
+
+/* SOBRE */
+
+.envelope{
+width:340px;
+height:220px;
+position:relative;
+cursor:pointer;
+}
+
+.envelopeBase{
+position:absolute;
+width:100%;
+height:100%;
+background:#f3e8d8;
+border-radius:6px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.flap{
+position:absolute;
+top:0;
+width:100%;
+height:120px;
+background:#e9dcc8;
+clip-path:polygon(0 0,100% 0,50% 100%);
+}
+
+.wax{
+position:absolute;
+top:92px;
+left:50%;
+transform:translateX(-50%);
+width:78px;
+height:70px;
+background:#f5c6d6;
+border-radius:50%;
+}
+
+.heart{
+position:absolute;
+top:92px;
+left:50%;
+transform:translateX(-50%);
+font-size:32px;
+color:#f5c6d6;
+text-shadow:-2px 0 white,2px 0 white,0 -2px white,0 2px white;
+}
+
+.openTextEnvelope{
+position:absolute;
+top:165px;
+width:100%;
+text-align:center;
+font-size:14px;
+color:#8a6f79;
+}
+
+/* POSTAL */
+
+.postal{
+display:none;
+position:absolute;
+width:92%;
+max-width:700px;
+height:60vh;
+background:#fff;
+border:18px solid transparent;
+border-image:repeating-linear-gradient(45deg,#f8c8dc 0 15px,#fff 15px 30px) 30;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.postal h2{
+position:absolute;
+top:18px;
+left:30px;
+font-family:'Playfair Display', serif;
+color:#e79ab2;
+}
+
+.names{
+position:absolute;
+right:40px;
+bottom:120px;
+font-size:22px;
+color:#e79ab2;
+}
+
+.open{
+position:absolute;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+background:#fff;
+padding:12px 26px;
+border-radius:30px;
+cursor:pointer;
+animation:pulse 1.5s infinite;
+border:1px solid #f5c6d6;
+color:#e79ab2;
+}
+
+@keyframes pulse{
+0%{transform:translateX(-50%) scale(1);}
+50%{transform:translateX(-50%) scale(1.08);}
+100%{transform:translateX(-50%) scale(1);}
+}
+
+/* CARTA */
+
+.letter{
+display:none;
+position:absolute;
+width:92%;
+max-width:480px;
+height:85vh;
+background:#fffdf8;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+border-radius:20px;
+padding:60px 25px 40px;
+box-sizing:border-box;
+opacity:0;
+transform:translateY(20px) scale(0.98);
+transition:all .8s ease;
+}
+
+.letter.mostrar{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+
+.scroll{
+height:100%;
+overflow:auto;
+}
+
+.scrollHint{
+text-align:center;
+font-size:13px;
+margin-bottom:10px;
+color:#8a6f79;
+}
+
+/* TIPOGRAFÍA */
+
+.titulo{
+font-family:'Playfair Display', serif;
+font-size:26px;
+text-align:center;
+color:#d48aa0;
+margin-bottom:10px;
+}
+
+.subtitulo{
+font-size:18px;
+text-align:center;
+color:#8a6f79;
+margin-bottom:25px;
+}
+
+.contenidoCarta{
+max-width:320px;
+margin:auto;
+font-family:'Libre Baskerville', serif;
+font-size:15.5px;
+line-height:1.8;
+text-align:justify;
+color:#5c4a4a;
+}
+
+.contenidoCarta p{
+margin-bottom:18px;
+}
+
+/* INSTRUCCIÓN ANIMADA */
+
+.instruccionRegalo{
+text-align:center;
+font-size:14px;
+margin:10px 0 5px;
+color:#d48aa0;
+animation:latido 1.6s ease-in-out infinite;
+}
+
+@keyframes latido{
+0%{transform:scale(1); opacity:0.85;}
+50%{transform:scale(1.06); opacity:1;}
+100%{transform:scale(1); opacity:0.85;}
+}
+
+/* BOTONES */
+
+.botonesRegalo{
+margin-top:20px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.botonesRegalo a{
+background:#f5c6d6;
+padding:14px;
+border-radius:12px;
+text-align:center;
+text-decoration:none;
+color:#5c4a4a;
+font-family:'Cormorant Garamond', serif;
+}
+
+/* CIERRE */
+
+.cierre{
+text-align:center;
+margin-top:30px;
+}
+
+.firma{
+text-align:center;
+margin-top:25px;
+}
+
+/* CORAZÓN CANCIÓN */
+
+.heartSong{
+text-align:center;
+font-size:34px;
+cursor:pointer;
+margin-top:10px;
+animation:latido 1.5s infinite;
+}
+
+/* HOJA CANCIÓN */
+
+.songPage{
+display:none;
+position:absolute;
+width:92%;
+max-width:480px;
+height:85vh;
+background:#fffdf8;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+padding:30px 20px;
+box-sizing:border-box;
+}
+
+.songBox{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100%;
+}
+
+.tituloCancion{
+font-family:'Playfair Display', serif;
+color:#d48aa0;
+font-size:24px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.playButton{
+display:block;
+margin:10px auto;
+padding:14px;
+background:#f5c6d6;
+border-radius:12px;
+text-decoration:none;
+color:#5c4a4a;
+width:80%;
+text-align:center;
+font-family:'Cormorant Garamond', serif;
+font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SOBRE -->
+<div class="envelope" onclick="openPostal()">
+<div class="envelopeBase"></div>
+<div class="flap"></div>
+<div class="wax"></div>
+<div class="heart">❤</div>
+<div class="openTextEnvelope">da clic en el corazón</div>
+</div>
+
+<!-- POSTAL -->
+<div class="postal" id="postal">
+<h2>Happy Valentine’s Day</h2>
+<div class="names">Para: Yarely<br>De: Sofía</div>
+<div class="open" onclick="openLetter()">da clic 💌</div>
+</div>
+
+<!-- CARTA -->
+<div class="letter" id="letter">
+
+<div class="scroll">
+
+<div class="scrollHint">desliza hacia abajo para leer</div>
+
+<h1 class="titulo">Para la mujer que florece todo lo que toca</h1>
+<h2 class="subtitulo">Gracias por ser mi hogar, mi fuerza y el amor más genuino que he tenido en la vida.</h2>
+
+<div class="contenidoCarta">
+
+<p>Soy inmensamente afortunada por tenerte en mi vida y por poder compartir contigo un San Valentín más, incluso después de todos los momentos difíciles que hemos atravesado. Si hoy puedo sonreír, seguir adelante y sentirme amada, es gracias a tu apoyo incondicional, a tu fuerza y a ese amor tan genuino que siempre me has dado.</p>
+
+<p>Esta carta es solo una pequeña forma de agradecer todo lo que has hecho por mí, todo lo que has sido y todo lo que sigues siendo en mi vida.</p>
+
+<p>Eres mi lugar seguro en este mundo, la persona a la que siempre puedo volver sin importar lo que pase. Para mí, no existe nadie que se acerque a todo lo que eres: la mejor mamá del mundo, mi mayor ejemplo y el amor más bonito que tengo en la vida. Me siento profundamente orgullosa de ser tu hija y de llevar en mí todo lo que me has enseñado con tu forma de amar.</p>
+
+<p style="text-align:center;">Por eso hoy quiero consentirte con un pequeño detalle que has más que merecido. Elige tu favorito 💖</p>
+
+<p class="instruccionRegalo">Da clic en la opción para elegir tu sorpresa y enviármela por WhatsApp 💖</p>
+
+<div class="botonesRegalo">
+
+<a href="https://wa.me/5215512212268?text=Mamá%20💖%20elegiste:%20Elote%20%2B%20Coca-Cola.%20Dime%20¿cuándo%20los%20quieres?">Elote + Coca-Cola</a>
+
+<a href="https://wa.me/5215512212268?text=Mamá%20💖%20elegiste:%20Hot%20Dog%20Frank’s%20%2B%20Coca-Cola.%20Dime%20¿cuándo%20los%20quieres?">Hot Dog Frank’s + Coca-Cola</a>
+
+<a href="https://wa.me/5215512212268?text=Mamá%20💖%20elegiste:%20Dorilocos%20Ensueños%20%2B%20Coca-Cola.%20Dime%20¿cuándo%20los%20quieres?">Dorilocos Ensueños + Coca-Cola</a>
+
+<a href="https://wa.me/5215512212268?text=Mamá%20💖%20elegiste:%20Papas%20ATodaPapa%20%2B%20Mollejas%20Ensueños%20%2B%20Coca-Cola.%20Dime%20¿cuándo%20los%20quieres?">Papas ATodaPapa + Mollejas Ensueños + Coca-Cola</a>
+
+</div>
+
+<p class="cierre">Gracias por ser mi mamá… hoy y siempre.<br>Te amo infinitamente.</p>
+
+<p class="firma">Con todo el cariño,<br>tu hija Sofía 💖</p>
+
+<p style="text-align:center; margin-top:35px;">
+Un último detalle para ti, porque te mereces esto y más 💖<br>
+da clic en este corazón
+</p>
+
+<div class="heartSong" onclick="mostrarCancion()">❤</div>
+
+</div>
+</div>
+</div>
+
+<!-- HOJA CANCIÓN -->
+<div class="songPage" id="songPage">
+
+<div class="songBox">
+
+<h3 class="tituloCancion">Make You Feel My Love — Adele</h3>
+
+<a class="playButton" href="https://youtu.be/QVeubNxaBsg?si=BoQgz1tNrtwaXiCv" target="_blank">
+Reproducir canción 🎵
+</a>
+
+<a class="playButton" href="https://youtu.be/4lK2eAGJvho?si=NsxVX-DlOdR2cI_g" target="_blank">
+Reproducir canción traducida 💖
+</a>
+
+</div>
+</div>
+
+<script>
+
+const postal = document.getElementById("postal");
+const letter = document.getElementById("letter");
+
+function openPostal(){
+document.querySelector(".envelope").style.display="none";
+postal.style.display="block";
+}
+
+function openLetter(){
+postal.style.display="none";
+letter.style.display="block";
+setTimeout(()=>{letter.classList.add("mostrar");},50);
+}
+
+function mostrarCancion(){
+document.getElementById("songPage").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
